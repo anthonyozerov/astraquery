@@ -1,0 +1,22 @@
+# list all artifacts with a particular identity in this repo
+astraquery list sigma_c
+astraquery list fig1
+# include details about the decisions made in each one
+astraquery list -d sigma_c
+# select decisions. similar to the multiverse decision selection api
+# not sure how to best do the grammar
+# the below is supposed to select all fig1's where option_a was selected
+astraquery list -d={decision_a:option_a} fig1
+# list from a universe or multiverse
+astraquery list -u=universe_name fig1
+astraquery list -u=[universe_name1, universe_name2] fig1
+astraquery list -u=multiverse_name fig1
+# could add a -c tag for --current, and also -nc --not-current, showing only artifacts that are or are not the currently committed versions. But idk.
+
+# astraquery list should have options for what info to display. e.g. the commit hashes, the times, etc.. nonzero exit code if search result is empty.
+
+# pipe outputs directly into another program
+astraquery pipe sigma_c | python ...
+# save into some folder (for use by another script)
+astraquery save fig1 /tmp/fig1/
+(same sorts of filters should apply to these).
